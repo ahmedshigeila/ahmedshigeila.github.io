@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 01: Git and GitHub — Ahmed Ismail</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html">Git &amp; GitHub</a>
+      <a href="week01-editor.html">Code Editor</a>
+      <a href="week02-website.html">Building This Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Week 01: Git and GitHub</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Set up a GitHub account, configure Git locally with SSH authentication, create a <code>yourusername.github.io</code> repository, and push an initial commit while documenting every command and error solved.</p>
+
+    <h2>2. What I did</h2>
+    <ol>
+      <li>Created a public GitHub repository named <code>ahmedshigeila.github.io</code>.
+        <figure>
+          <img src="../images/assignments/repo-created.png" alt="Empty GitHub repository named ahmedshigeila.github.io">
+          <figcaption>New public repository created on GitHub.</figcaption>
+        </figure>
+      </li>
+      <li>Installed Git for Windows and configured my global username and email in Git Bash:
+        <pre><code>git config --global user.name "ahmedshigeila"
+git config --global user.email "ahmedshigeila@gmail.com"
+git config --list</code></pre>
+      </li>
+      <li>Generated an Ed25519 SSH key pair and added the public key to GitHub Settings:
+        <pre><code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -C "ahmedshigeila@gmail.com" -f ~/.ssh/id_ed25519
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub</code></pre>
+        <figure>
+          <img src="../images/assignments/ssh-key-added.png" alt="SSH key added in GitHub account settings">
+          <figcaption>Public Ed25519 SSH key registered under GitHub Settings.</figcaption>
+        </figure>
+      </li>
+      <li>Cloned the empty repository to my Desktop over SSH and verified the connection:
+        <pre><code>cd ~/Desktop
+git clone git@github.com:ahmedshigeila/ahmedshigeila.github.io.git
+cd ahmedshigeila.github.io</code></pre>
+        <figure>
+          <img src="../images/assignments/git-clone.png" alt="Terminal output showing SSH host verification and cloning ahmedshigeila.github.io">
+          <figcaption>Confirming GitHub's SSH fingerprint and cloning the repository locally.</figcaption>
+        </figure>
+      </li>
+      <li>Created <code>README.md</code>, staged and committed my initial files, and pushed to <code>main</code>:
+        <pre><code>echo "# Ahmed Ismail Portfolio" &gt; README.md
+git add .
+git commit -m "Initial commit: add README and Task 1 screenshots"
+git branch -M main
+git push -u origin main
+git log --oneline</code></pre>
+        <figure>
+          <img src="../images/assignments/git-log.png" alt="Terminal output of git log --oneline showing initial commit">
+          <figcaption>Commit history verified via <code>git log --oneline</code>.</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p><strong>Problem 1:</strong> Running <code>ssh-keygen</code> without specifying an explicit path resulted in a <code>No such file or directory</code> error because the <code>~/.ssh</code> directory did not exist yet.</p>
+    <p><strong>Solution:</strong> Created the directory manually with <code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh</code> and re-ran <code>ssh-keygen</code> with the explicit <code>-f ~/.ssh/id_ed25519</code> flag.</p>
+
+    <p><strong>Problem 2:</strong> During <code>git clone</code>, SSH paused and asked <code>Are you sure you want to continue connecting (yes/no/[fingerprint])?</code> and rejected single-letter input.</p>
+    <p><strong>Solution:</strong> Typed the full word <code>yes</code> so GitHub's Ed25519 host key was permanently added to <code>known_hosts</code>.</p>
+
+    <h2>4. What I learned</h2>
+    <p>I learned how local Git commits differ from pushing to a remote GitHub repository, how SSH key pairs authenticate my Windows machine securely without passwords, and how Git warns when cloning an empty repository.</p>
+
+    <h2>5. Files and references</h2>
+    <ul>
+      <li><a href="https://git-scm.com/doc" target="_blank">Official Git Documentation</a></li>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" target="_blank">GitHub SSH Setup Guide</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ahmed Ismail</p>
+  </footer>
+</body>
+</html>

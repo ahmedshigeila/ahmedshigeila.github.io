@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 02: Building This Website — Ahmed Ismail</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html">Git &amp; GitHub</a>
+      <a href="week01-editor.html">Code Editor</a>
+      <a href="week02-website.html">Building This Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Week 02: Building This Website</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Design and build a clean, multi-page static portfolio website using hand-written HTML5 and CSS3, organize all pages and compressed screenshots into a structured folder hierarchy, publish the live site via GitHub Pages, and incorporate peer review feedback.</p>
+
+    <h2>2. What I did</h2>
+    <ol>
+      <li><strong>Planned the site architecture:</strong> Organized the repository into root pages (<code>index.html</code>, <code>about.html</code>, <code>public-speaking.html</code>), a shared stylesheet (<code>style.css</code>), an <code>assignments/</code> subfolder for weekly documentation, and an <code>images/</code> directory for compressed visual evidence:
+        <pre><code>ahmedshigeila.github.io/
+├── index.html
+├── about.html
+├── public-speaking.html
+├── style.css
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── profile.jpg
+    └── assignments/</code></pre>
+      </li>
+      <li><strong>Built a unified CSS layout:</strong> Wrote a single responsive stylesheet (<code>style.css</code>) using Flexbox for the top navigation bar, clean typography, styled <code>&lt;pre&gt;&lt;code&gt;</code> blocks for terminal commands, and bordered <code>&lt;figure&gt;</code> containers for screenshots so every page shares a consistent look.</li>
+      <li><strong>Created all six HTML pages:</strong> Built semantic HTML pages with shared navigation menus, using relative paths (<code>../style.css</code> and <code>../index.html</code>) inside the <code>assignments/</code> subfolder so links work both locally on Live Server and live on GitHub Pages.</li>
+      <li><strong>Optimized images:</strong> Resized and compressed all screenshots and portrait photos to stay under 300 kB each and used lowercase hyphenated filenames without spaces.</li>
+      <li><strong>Deployed to GitHub Pages:</strong> Committed and pushed all files to <code>main</code>, then enabled GitHub Pages under <strong>Settings &rarr; Pages</strong> (selecting the <code>main</code> branch and <code>/ (root)</code> folder) to publish the live site at <code>https://ahmedshigeila.github.io</code>.
+        <figure>
+          <img src="../images/assignments/github-pages.png" alt="GitHub Pages settings showing main branch deployed">
+          <figcaption>GitHub Pages configured to deploy directly from the <code>main</code> branch.</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p><strong>Problem 1 (Broken relative paths in subfolders):</strong> Initially, pages inside <code>assignments/</code> could not load <code>style.css</code> or images when referenced with root paths like <code>images/assignments/...</code>.</p>
+    <p><strong>Solution:</strong> Updated all links, stylesheets, and image paths inside <code>assignments/*.html</code> to use <code>../</code> (such as <code>../style.css</code> and <code>../images/assignments/git-clone.png</code>) to step up one directory level.</p>
+
+    <p><strong>Problem 2 (Image filename and extension mismatches):</strong> A few screenshots failed to render in the browser due to mismatched filenames or hidden Windows file extensions.</p>
+    <p><strong>Solution:</strong> Standardized all image filenames to lowercase with hyphens in VS Code's Explorer panel and verified every <code>src</code> path using <code>Ctrl + Click</code> in VS Code.</p>
+
+    <h2>4. What I learned</h2>
+    <p>I learned why hand-written HTML and CSS give full control over lightweight static documentation, how relative directory paths work across nested folders, and how GitHub Pages automatically builds and serves a repository on every <code>git push</code>.</p>
+
+    <h2>5. Peer review &amp; references</h2>
+    <ul>
+      <li><strong>Peer Review Notes:</strong> <em>[.]</em></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML" target="_blank">MDN Web Docs — HTML Learning Area</a></li>
+      <li><a href="https://docs.github.com/en/pages" target="_blank">GitHub Pages Documentation</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ahmed Ismail</p>
+  </footer>
+</body>
+</html>

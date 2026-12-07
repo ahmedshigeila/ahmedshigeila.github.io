@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 01: Code Editor Setup — Ahmed Ismail</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html">Git &amp; GitHub</a>
+      <a href="week01-editor.html">Code Editor</a>
+      <a href="week02-website.html">Building This Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Week 01: Code Editor Setup (VS Code)</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Install and configure a modern code editor, organize the project directory structure, preview static HTML/CSS pages locally, and practice staging, committing, and pushing changes directly from the editor's Git integration.</p>
+
+    <h2>2. What I did</h2>
+    <ol>
+      <li><strong>Installed Visual Studio Code on Windows:</strong> Opened my cloned repository folder (<code>ahmedshigeila.github.io</code>) in VS Code and configured autosave and default formatting.</li>
+      <li><strong>Installed essential web development extensions:</strong> Added <strong>Live Server</strong> (by Ritwick Dey) to preview HTML and CSS edits in real time on <code>localhost</code> without manually refreshing after every save.</li>
+      <li><strong>Scaffolded the project folder structure:</strong> Created the root pages, shared stylesheet, <code>assignments/</code> directory, and <code>images/</code> folders using the terminal:
+        <pre><code>mkdir -p assignments images/assignments
+New-Item index.html, about.html, public-speaking.html, style.css, assignments/week01-git.html, assignments/week01-editor.html, assignments/week02-website.html</code></pre>
+      </li>
+      <li><strong>Tested Live Server and keyboard shortcuts:</strong> Used <code>Ctrl + S</code> to save files, <code>Ctrl + Click</code> to verify relative image and stylesheet paths, and Live Server's <em>Go Live</em> button to inspect the rendered layout in the browser.</li>
+      <li><strong>Committed and pushed via VS Code Source Control:</strong> Opened the Source Control panel (<code>Ctrl + Shift + G</code>), reviewed file diffs, staged changes, wrote clear commit messages, and synced directly with GitHub:
+        <figure>
+          <img src="../images/assignments/vscode-source-control.png" alt="VS Code Source Control panel showing staged files and commit history">
+          <figcaption>Staging, committing, and syncing changes directly from VS Code Source Control.</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p><strong>Problem 1 (<code>touch</code> command not recognized in PowerShell):</strong> Running Unix-style <code>touch index.html</code> inside VS Code's default PowerShell terminal failed because Windows PowerShell does not include a built-in <code>touch</code> alias.</p>
+    <p><strong>Solution:</strong> Used PowerShell's native <code>New-Item</code> cmdlet (or switched VS Code's integrated terminal profile to Git Bash) to create the HTML and CSS files cleanly.</p>
+
+    <p><strong>Problem 2 (Pasting screenshots directly into HTML):</strong> Pressing <code>Ctrl + V</code> directly inside an open HTML file inserted a massive Base64 data string instead of a linked image file.</p>
+    <p><strong>Solution:</strong> Deleted the Base64 text, saved screenshots as compressed <code>.png</code> files inside <code>images/assignments/</code>, and linked them cleanly using relative <code>&lt;img src="../images/assignments/..."&gt;</code> tags.</p>
+
+    <h2>4. What I learned</h2>
+    <p>I learned how an integrated development environment speeds up static web development through live browser previews, path autocompletion, side-by-side file diffs, and built-in Git version control.</p>
+
+    <h2>5. Files and references</h2>
+    <ul>
+      <li><a href="https://code.visualstudio.com/docs" target="_blank">Visual Studio Code Official Documentation</a></li>
+      <li><a href="https://code.visualstudio.com/docs/sourcecontrol/overview" target="_blank">Using Git Source Control in VS Code</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ahmed Ismail</p>
+  </footer>
+</body>
+</html>
